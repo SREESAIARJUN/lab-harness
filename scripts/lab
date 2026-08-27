@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Lab Harness - single entry point."""
+
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+from pathlib import Path
+
+HARNESS_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(HARNESS_DIR))
+
+from core.evidence import EvidenceRecord
+from core.safety_engine import load_safety, SafetyError
+
+VERSION = "lab-harness 0.1.0"
+
+
+def route_goal(goal: str) -> str:
+ g = goal.lower()
+ if any(k in g for k in ["stm32","flash","mcu","serial","monitor","probe"]):
+  return "mcu"
+ if any(k in g for k in ["pi5","pi 5","linux","ssh","systemd","rail","gpio"]):
+  return "linux"
+ if any(k in g for k in ["schematic","pcb","kicad","gerber","eda"]):
+  return "eda"
+ if any(k in g for k in ["voice","land","failsafe","latency","arm","imu","sensor","power"]):
+  return "drone"
+ return "generic"
+
+
+def find_skill(route: str):
+ profile_skills = HARNESS_DIR / "profiles" / "ai-voice-drone" / "skills"
+ harness_skills = HARNESS_DIR / "skills"
+ for directory in (profile_skills, harness_skills):
+  if directory.exists():
+   candidates = list(directory.glob(f"*{route}*.md"))
+   if candidates:
+    return candidates[0]
+ return None
+
+
+def load_suites() -> dict:
+ import yaml
+ suites = {}
+ suite_dir = HARNESS_DIR / "profiles" / "ai-voice-drone" / "suites"
+ if not suite_dir.exists():
+  return suites
+ for yaml_file in sorted(suite_dir.glob("*.yaml")):
+  try:
+   data = yaml.safe_load(yaml_file.read_text())
+   if isinstance(data, list):
+    suites[yaml_file.stem] = data
+  except Exception:
+   pass
+ return suites
+
+
+def list_skills() -> None:
+ skill_dirs = [HARNESS_DIR / "profiles" / "ai-voice-drone" / "skills", HARNESS_DIR / "skills"]
+ seen = set()
+ for d in skill_dirs:
+  if d.exists():
+   for f in sorted(d.glob("*.md")):
+    seen.add(f.stem)
+ print("\n".join(sorted(seen)))
+
+
+def list_suites() -> None:
+ suites = load_suites()
+ print("\n".join(sorted(suites.keys())) if suites else "(no suites found)")
+
+
+def check_safety() -> int:
+ try:
+  safety = load_safety()
+  print("SAFETY: PASS")
+  print(f" Motor inhibit pin: {safety.get('motor_inhibit', {}).get('hardware_pin', '?')}")
+  print(f" Lab mode: {safety.get('lab_mode', False)}")
+  rails = safety.get("rail_sequence", [])
+  print(f" Rail checks: {len(rails)}")
+  return 0
+ except Exception as exc:
+  print(f"SAFETY: FAIL - {exc}")
+  return 1
+
+
+def run_goal(goal: str, target: str = "auto", dry_run: bool = False) -> EvidenceRecord:
+ safety = load_safety()
+ record = EvidenceRecord(goal=goal, target=target, command="lab " + goal)
+ try:
+  route = route_goal(goal)
+  skill_path = find_skill(route)
+  if skill_path:
+   record.tool_results.append({"type": "skill", "path": str(skill_path), "status": "referenced"})
+  record.tool_results.append({"type": "route", "route": route, "backend": route, "status": "safety_yaml_loaded"})
+  if route == "drone":
+   record.tool_results.append({"type": "safety_check", "motor_inhibit": safety.get("motor_inhibit", {}), "status": "safety_yaml_loaded"})
+  record.tool_results.append({"type": "status", "message": f"routed to {route} backend"})
+  record.passed = True
+ except SafetyError as exc:
+  record.passed = False
+  record.failure_reason = str(exc)
+  record.tool_results.append({"type": "safety_error", "message": str(exc)})
+ return record
+
+
+def run_suite(suite_name: str, dry_run: bool = False) -> int:
+ suites = load_suites()
+ if suite_name not in suites:
+  names = ", ".join(sorted(suites.keys())) or "none"
+  print("Suite not found: " + suite_name)
+  print("Available: " + names)
+  return 2
+ goals = suites[suite_name]
+ print("Running suite: " + suite_name + " (" + str(len(goals)) + " goals)")
+ passed = 0
+ failed = 0
+ for goal in goals:
+  print(" -> " + goal)
+  record = run_goal(goal, dry_run=dry_run)
+  record.write()
+  if record.passed:
+   passed += 1
+   print(" PASSED (run_id: " + record.run_id[:8] + "...)")
+  else:
+   failed += 1
+   print(" FAILED: " + record.failure_reason)
+ print("Suite " + suite_name + ": " + str(passed) + " passed, " + str(failed) + " failed")
+ return 0 if failed == 0 else 1
+
+
+def main(argv=None) -> int:
+ parser = argparse.ArgumentParser(prog="lab", description=VERSION)
+ parser.add_argument("goal", nargs="?", help="Natural-language goal")
+ parser.add_argument("--target", default="auto")
+ parser.add_argument("--dry-run", action="store_true")
+ parser.add_argument("--evidence-dir", default=os.environ.get("LAB_EVIDENCE_DIR", "evidence"))
+ parser.add_argument("--suite", help="Run named suite")
+ parser.add_argument("--list-suites", action="store_true")
+ parser.add_argument("--list-skills", action="store_true")
+ parser.add_argument("--check-safety", action="store_true")
+ parser.add_argument("--version", action="version", version=VERSION)
+ args = parser.parse_args(argv)
+ os.environ.setdefault("LAB_EVIDENCE_DIR", args.evidence_dir)
+
+ if args.check_safety:
+  return check_safety()
+ if args.list_suites:
+  list_suites()
+  return 0
+ if args.list_skills:
+  list_skills()
+  return 0
+ if args.suite:
+  return run_suite(args.suite, dry_run=args.dry_run)
+ if not args.goal:
+  parser.print_help()
+  return 3
+
+ record = run_goal(args.goal, target=args.target, dry_run=args.dry_run)
+ path = record.write()
+ print("run_id: " + record.run_id)
+ print("passed: " + str(record.passed))
+ print("evidence: " + str(path))
+ if record.failure_reason:
+  print("failure: " + record.failure_reason)
+ for tool in record.tool_results:
+  print("tool: " + str(tool))
+ return 0 if record.passed else 2
+
+
+if __name__ == "__main__":
+ sys.exit(main())

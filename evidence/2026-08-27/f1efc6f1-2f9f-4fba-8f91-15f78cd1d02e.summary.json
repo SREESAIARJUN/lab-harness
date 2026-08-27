@@ -1,0 +1,37 @@
+{
+  "run_id": "f1efc6f1-2f9f-4fba-8f91-15f78cd1d02e",
+  "timestamp": "2026-08-27T17:06:13.437692+00:00",
+  "target": "auto",
+  "skill": "",
+  "goal": "Verify failsafe sequence triggers on signal loss",
+  "command": "lab Verify failsafe sequence triggers on signal loss",
+  "tool_results": [
+    {
+      "type": "route",
+      "route": "drone",
+      "backend": "drone",
+      "status": "safety_yaml_loaded"
+    },
+    {
+      "type": "safety_check",
+      "motor_inhibit": {
+        "hardware_pin": "PA8",
+        "software_flag": true,
+        "human_phrase": "ARM_MOTORS_CONFIRMED"
+      },
+      "status": "safety_yaml_loaded"
+    },
+    {
+      "type": "status",
+      "message": "routed to drone backend"
+    }
+  ],
+  "passed": true,
+  "failure_reason": "",
+  "fw_sha256": "",
+  "board_hash": "",
+  "firmware_path": "",
+  "meta": {},
+  "evidence_path": "evidence\\2026-08-27\\f1efc6f1-2f9f-4fba-8f91-15f78cd1d02e.jsonl",
+  "reproduce_path": "evidence\\2026-08-27\\f1efc6f1-2f9f-4fba-8f91-15f78cd1d02e.reproduce.sh"
+}

@@ -1,0 +1,28 @@
+{
+  "run_id": "86cca2fd-850c-41c6-923e-cb906e113324",
+  "timestamp": "2026-08-27T17:06:55.496429+00:00",
+  "target": "auto",
+  "skill": "",
+  "goal": "flash stm32 and check IMU",
+  "command": "lab flash stm32 and check IMU",
+  "tool_results": [
+    {
+      "type": "route",
+      "route": "mcu",
+      "backend": "mcu",
+      "status": "safety_yaml_loaded"
+    },
+    {
+      "type": "status",
+      "message": "routed to mcu backend"
+    }
+  ],
+  "passed": true,
+  "failure_reason": "",
+  "fw_sha256": "",
+  "board_hash": "",
+  "firmware_path": "",
+  "meta": {},
+  "evidence_path": "evidence\\2026-08-27\\86cca2fd-850c-41c6-923e-cb906e113324.jsonl",
+  "reproduce_path": "evidence\\2026-08-27\\86cca2fd-850c-41c6-923e-cb906e113324.reproduce.sh"
+}

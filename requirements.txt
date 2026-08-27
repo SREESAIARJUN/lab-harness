@@ -1,0 +1,26 @@
+"""Lab Harness Python dependencies."""
+
+# Core
+pyyaml>=6.0
+pyserial>=3.5
+pydantic>=2.0
+
+# Evidence
+python-json-logger>=2.0
+
+# SSH / deploy
+paramiko>=3.0
+
+# GPIO (Pi 5 / RK3588)
+gpiod>=2.0; sys_platform != "win32"
+
+# Measurement
+requests>=2.31
+websockets>=12.0
+
+# Test
+pytest>=8.0
+pytest-asyncio>=0.23
+
+# Optional: KiCad MCP
+mcp>=0.9.0; extra == "eda"

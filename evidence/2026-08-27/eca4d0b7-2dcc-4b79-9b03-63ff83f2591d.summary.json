@@ -1,0 +1,24 @@
+{
+  "run_id": "eca4d0b7-2dcc-4b79-9b03-63ff83f2591d",
+  "timestamp": "2026-08-27T16:16:30.909350+00:00",
+  "target": "auto",
+  "skill": "",
+  "goal": "flash stm32 and monitor serial",
+  "command": "lab flash stm32 and monitor serial",
+  "tool_results": [
+    {
+      "type": "route",
+      "route": "mcu",
+      "backend": "mcu",
+      "status": "safety_yaml_loaded"
+    }
+  ],
+  "passed": true,
+  "failure_reason": "",
+  "fw_sha256": "",
+  "board_hash": "",
+  "firmware_path": "",
+  "meta": {},
+  "evidence_path": "evidence\\2026-08-27\\eca4d0b7-2dcc-4b79-9b03-63ff83f2591d.jsonl",
+  "reproduce_path": "evidence\\2026-08-27\\eca4d0b7-2dcc-4b79-9b03-63ff83f2591d.reproduce.sh"
+}

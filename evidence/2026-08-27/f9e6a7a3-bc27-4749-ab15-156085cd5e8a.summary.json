@@ -1,0 +1,28 @@
+{
+  "run_id": "f9e6a7a3-bc27-4749-ab15-156085cd5e8a",
+  "timestamp": "2026-08-27T17:06:12.977385+00:00",
+  "target": "auto",
+  "skill": "",
+  "goal": "Check 3V3 current under 1500mA limit",
+  "command": "lab Check 3V3 current under 1500mA limit",
+  "tool_results": [
+    {
+      "type": "route",
+      "route": "generic",
+      "backend": "generic",
+      "status": "safety_yaml_loaded"
+    },
+    {
+      "type": "status",
+      "message": "routed to generic backend"
+    }
+  ],
+  "passed": true,
+  "failure_reason": "",
+  "fw_sha256": "",
+  "board_hash": "",
+  "firmware_path": "",
+  "meta": {},
+  "evidence_path": "evidence\\2026-08-27\\f9e6a7a3-bc27-4749-ab15-156085cd5e8a.jsonl",
+  "reproduce_path": "evidence\\2026-08-27\\f9e6a7a3-bc27-4749-ab15-156085cd5e8a.reproduce.sh"
+}

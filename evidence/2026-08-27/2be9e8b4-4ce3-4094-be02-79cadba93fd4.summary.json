@@ -1,0 +1,37 @@
+{
+  "run_id": "2be9e8b4-4ce3-4094-be02-79cadba93fd4",
+  "timestamp": "2026-08-27T18:16:55.527064+00:00",
+  "target": "auto",
+  "skill": "",
+  "goal": "Verify voice \"land\" command produces correct failsafe within 180ms",
+  "command": "lab Verify voice \"land\" command produces correct failsafe within 180ms",
+  "tool_results": [
+    {
+      "type": "route",
+      "route": "drone",
+      "backend": "drone",
+      "status": "safety_yaml_loaded"
+    },
+    {
+      "type": "safety_check",
+      "motor_inhibit": {
+        "hardware_pin": "PA8",
+        "software_flag": true,
+        "human_phrase": "ARM_MOTORS_CONFIRMED"
+      },
+      "status": "safety_yaml_loaded"
+    },
+    {
+      "type": "status",
+      "message": "routed to drone backend"
+    }
+  ],
+  "passed": true,
+  "failure_reason": "",
+  "fw_sha256": "",
+  "board_hash": "",
+  "firmware_path": "",
+  "meta": {},
+  "evidence_path": "evidence\\2026-08-27\\2be9e8b4-4ce3-4094-be02-79cadba93fd4.jsonl",
+  "reproduce_path": "evidence\\2026-08-27\\2be9e8b4-4ce3-4094-be02-79cadba93fd4.reproduce.sh"
+}

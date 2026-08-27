@@ -1,0 +1,4 @@
+  File "/tmp/_container_bench.py", line 14
+    if line.startswith("model name"):
+    ^
+IndentationError: expected an indented block after 'for' statement on line 13

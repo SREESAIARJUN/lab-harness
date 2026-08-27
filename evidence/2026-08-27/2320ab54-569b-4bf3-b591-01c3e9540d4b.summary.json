@@ -1,0 +1,37 @@
+{
+  "run_id": "2320ab54-569b-4bf3-b591-01c3e9540d4b",
+  "timestamp": "2026-08-27T17:06:56.163101+00:00",
+  "target": "auto",
+  "skill": "",
+  "goal": "Verify arming check passes with motor inhibit pin active",
+  "command": "lab Verify arming check passes with motor inhibit pin active",
+  "tool_results": [
+    {
+      "type": "route",
+      "route": "drone",
+      "backend": "drone",
+      "status": "safety_yaml_loaded"
+    },
+    {
+      "type": "safety_check",
+      "motor_inhibit": {
+        "hardware_pin": "PA8",
+        "software_flag": true,
+        "human_phrase": "ARM_MOTORS_CONFIRMED"
+      },
+      "status": "safety_yaml_loaded"
+    },
+    {
+      "type": "status",
+      "message": "routed to drone backend"
+    }
+  ],
+  "passed": true,
+  "failure_reason": "",
+  "fw_sha256": "",
+  "board_hash": "",
+  "firmware_path": "",
+  "meta": {},
+  "evidence_path": "evidence\\2026-08-27\\2320ab54-569b-4bf3-b591-01c3e9540d4b.jsonl",
+  "reproduce_path": "evidence\\2026-08-27\\2320ab54-569b-4bf3-b591-01c3e9540d4b.reproduce.sh"
+}

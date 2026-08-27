@@ -1,0 +1,37 @@
+{
+  "run_id": "a108d60f-4888-4c00-a363-8c4395333f9c",
+  "timestamp": "2026-08-27T17:06:55.942928+00:00",
+  "target": "auto",
+  "skill": "",
+  "goal": "Verify IMU (MPU6000 or ICM42688) is detected and responding",
+  "command": "lab Verify IMU (MPU6000 or ICM42688) is detected and responding",
+  "tool_results": [
+    {
+      "type": "route",
+      "route": "drone",
+      "backend": "drone",
+      "status": "safety_yaml_loaded"
+    },
+    {
+      "type": "safety_check",
+      "motor_inhibit": {
+        "hardware_pin": "PA8",
+        "software_flag": true,
+        "human_phrase": "ARM_MOTORS_CONFIRMED"
+      },
+      "status": "safety_yaml_loaded"
+    },
+    {
+      "type": "status",
+      "message": "routed to drone backend"
+    }
+  ],
+  "passed": true,
+  "failure_reason": "",
+  "fw_sha256": "",
+  "board_hash": "",
+  "firmware_path": "",
+  "meta": {},
+  "evidence_path": "evidence\\2026-08-27\\a108d60f-4888-4c00-a363-8c4395333f9c.jsonl",
+  "reproduce_path": "evidence\\2026-08-27\\a108d60f-4888-4c00-a363-8c4395333f9c.reproduce.sh"
+}

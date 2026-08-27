@@ -1,0 +1,28 @@
+{
+  "run_id": "8045e0b5-8472-4972-8e01-a8c31e63027f",
+  "timestamp": "2026-08-27T17:06:12.980509+00:00",
+  "target": "auto",
+  "skill": "",
+  "goal": "Check 5V current under 5000mA limit",
+  "command": "lab Check 5V current under 5000mA limit",
+  "tool_results": [
+    {
+      "type": "route",
+      "route": "generic",
+      "backend": "generic",
+      "status": "safety_yaml_loaded"
+    },
+    {
+      "type": "status",
+      "message": "routed to generic backend"
+    }
+  ],
+  "passed": true,
+  "failure_reason": "",
+  "fw_sha256": "",
+  "board_hash": "",
+  "firmware_path": "",
+  "meta": {},
+  "evidence_path": "evidence\\2026-08-27\\8045e0b5-8472-4972-8e01-a8c31e63027f.jsonl",
+  "reproduce_path": "evidence\\2026-08-27\\8045e0b5-8472-4972-8e01-a8c31e63027f.reproduce.sh"
+}

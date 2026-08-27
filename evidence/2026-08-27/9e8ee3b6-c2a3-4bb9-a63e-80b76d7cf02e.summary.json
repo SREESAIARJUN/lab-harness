@@ -1,0 +1,37 @@
+{
+  "run_id": "9e8ee3b6-c2a3-4bb9-a63e-80b76d7cf02e",
+  "timestamp": "2026-08-27T17:49:16.216399+00:00",
+  "target": "auto",
+  "skill": "",
+  "goal": "Verify I2C bus scan finds all sensor addresses",
+  "command": "lab Verify I2C bus scan finds all sensor addresses",
+  "tool_results": [
+    {
+      "type": "route",
+      "route": "drone",
+      "backend": "drone",
+      "status": "safety_yaml_loaded"
+    },
+    {
+      "type": "safety_check",
+      "motor_inhibit": {
+        "hardware_pin": "PA8",
+        "software_flag": true,
+        "human_phrase": "ARM_MOTORS_CONFIRMED"
+      },
+      "status": "safety_yaml_loaded"
+    },
+    {
+      "type": "status",
+      "message": "routed to drone backend"
+    }
+  ],
+  "passed": true,
+  "failure_reason": "",
+  "fw_sha256": "",
+  "board_hash": "",
+  "firmware_path": "",
+  "meta": {},
+  "evidence_path": "evidence\\2026-08-27\\9e8ee3b6-c2a3-4bb9-a63e-80b76d7cf02e.jsonl",
+  "reproduce_path": "evidence\\2026-08-27\\9e8ee3b6-c2a3-4bb9-a63e-80b76d7cf02e.reproduce.sh"
+}

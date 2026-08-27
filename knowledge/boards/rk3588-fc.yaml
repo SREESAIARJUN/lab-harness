@@ -1,0 +1,29 @@
+# Rockchip RK3588 — future flight computer (placeholder)
+# Fill in exact board details when hardware is available.
+
+target:
+ id: rk3588-fc
+ type: linux
+ arch: aarch64
+ os: ubuntu-22.04
+ ssh_user: lab
+ ssh_host: 192.168.144.200
+ ssh_port: 22
+ service_prefix: garudaone
+
+power:
+ rails:
+ - name: 5v
+ nominal_v: 5.0
+ min_v: 4.75
+ max_v: 5.25
+ max_ma: 5000
+
+gpio:
+ library: libgpiod
+ chip: gpiochip0
+
+interfaces:
+ uart: []
+ i2c: []
+ spi: []

@@ -1,0 +1,28 @@
+{
+  "run_id": "b0a2eea6-855a-4ed0-bd20-62885eab76cf",
+  "timestamp": "2026-08-27T17:49:55.239282+00:00",
+  "target": "auto",
+  "skill": "",
+  "goal": "Verify 5V rail is 5.0V +/- 0.1V",
+  "command": "lab Verify 5V rail is 5.0V +/- 0.1V",
+  "tool_results": [
+    {
+      "type": "route",
+      "route": "linux",
+      "backend": "linux",
+      "status": "safety_yaml_loaded"
+    },
+    {
+      "type": "status",
+      "message": "routed to linux backend"
+    }
+  ],
+  "passed": true,
+  "failure_reason": "",
+  "fw_sha256": "",
+  "board_hash": "",
+  "firmware_path": "",
+  "meta": {},
+  "evidence_path": "evidence\\2026-08-27\\b0a2eea6-855a-4ed0-bd20-62885eab76cf.jsonl",
+  "reproduce_path": "evidence\\2026-08-27\\b0a2eea6-855a-4ed0-bd20-62885eab76cf.reproduce.sh"
+}

@@ -1,0 +1,64 @@
+# Raspberry Pi 5 8GB — Flight Computer board definition
+
+target:
+ id: pi5-fc
+ type: linux
+ arch: aarch64
+ os: raspios-bookworm
+ ssh_user: pi
+ ssh_host: 192.168.144.108
+ ssh_port: 22
+ deploy_user: pi
+ service_prefix: garudaone
+
+power:
+ rails:
+ - name: usb-c-5v
+ nominal_v: 5.0
+ min_v: 4.75
+ max_v: 5.25
+ max_ma: 5000
+ regulator_required: true
+ cooling: active_fan
+
+gpio:
+ library: libgpiod
+ chip: gpiochip0
+
+interfaces:
+ uart:
+ - device: /dev/ttyAMA0
+ baud: 921600
+ purpose: mavlink-px4
+ - device: /dev/ttyACM0
+ baud: 115200
+ purpose: elrs
+ i2c:
+ - bus: 1
+ devices:
+ - address: "0x29"
+ model: VL53L5CX
+ spi:
+ - bus: 0
+ devices:
+ - address: "0x68"
+ model: MPU6000
+
+runtime:
+ models:
+ - name: needle2
+ model_id: Cactus-Compute/needle2
+ revision: 231364ff02542c4060afb5f4795801e0a09f5107
+ license: Apache-2.0
+ runtime: cactus-needle==2.0.0
+ - name: lfm
+ model_id: LFM2.5-VL-450M
+ status: target-blocked
+
+services:
+ - name: garudaone-runtime
+ unit: garudaone-runtime.service
+ port: 8765
+ ws_path: /v1/command
+ - name: garudaone-ui
+ port: 8080

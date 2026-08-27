@@ -1,0 +1,5 @@
+- Verify IMU (MPU6000 or ICM42688) is detected and responding
+- Verify baro (BMP280) pressure reading is stable
+- Verify compass (IST8310) calibration is valid
+- Verify TOF sensor (VL53L5CX) ranging is active
+- Verify I2C bus scan finds all sensor addresses

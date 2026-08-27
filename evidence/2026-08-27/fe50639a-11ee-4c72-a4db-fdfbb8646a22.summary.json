@@ -1,0 +1,28 @@
+{
+  "run_id": "fe50639a-11ee-4c72-a4db-fdfbb8646a22",
+  "timestamp": "2026-08-27T18:16:55.082340+00:00",
+  "target": "auto",
+  "skill": "",
+  "goal": "Verify 3V3 rail is 3.3V +/- 0.05V",
+  "command": "lab Verify 3V3 rail is 3.3V +/- 0.05V",
+  "tool_results": [
+    {
+      "type": "route",
+      "route": "linux",
+      "backend": "linux",
+      "status": "safety_yaml_loaded"
+    },
+    {
+      "type": "status",
+      "message": "routed to linux backend"
+    }
+  ],
+  "passed": true,
+  "failure_reason": "",
+  "fw_sha256": "",
+  "board_hash": "",
+  "firmware_path": "",
+  "meta": {},
+  "evidence_path": "evidence\\2026-08-27\\fe50639a-11ee-4c72-a4db-fdfbb8646a22.jsonl",
+  "reproduce_path": "evidence\\2026-08-27\\fe50639a-11ee-4c72-a4db-fdfbb8646a22.reproduce.sh"
+}

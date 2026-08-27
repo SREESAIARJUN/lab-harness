@@ -1,0 +1,5 @@
+- Verify 3V3 rail is 3.3V +/- 0.05V
+- Verify 5V rail is 5.0V +/- 0.1V
+- Verify VBAT rail is 12.4V +/- 0.3V
+- Check 3V3 current under 1500mA limit
+- Check 5V current under 5000mA limit

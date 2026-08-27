@@ -1,0 +1,68 @@
+# STM32 Flight Controller — GarudaOne board definition
+# Last updated: 2026-08-27
+
+target:
+ id: stm32-fc
+ type: mcu
+ arch: cortex-m7
+ chip: stm32h743xx
+ px4_target: micoair_h743-aio_default
+ firmware_marker: MICOAIR_H743_AIO
+ probe: stlink
+ interface: swd
+ clock_hz: 480000000
+
+serial:
+ port: COM3
+ baud: 115200
+ rtscts: false
+
+power:
+ rails:
+ - name: 3v3
+ nominal_v: 3.3
+ min_v: 3.2
+ max_v: 3.45
+ max_ma: 1500
+ - name: 5v
+ nominal_v: 5.0
+ min_v: 4.75
+ max_v: 5.25
+ max_ma: 5000
+ - name: vbat
+ nominal_v: 12.15
+ min_v: 9.0
+ max_v: 13.05
+ cells: 3
+ chemistry: LiHV
+
+sensors:
+ - type: tof
+ model: VL53L5CX
+ i2c_addr: "0x29"
+ resolution: "8x8"
+ rate_hz: 15
+ max_range_m: 4.0
+ orientation: forward
+ - type: imu
+ model: MPU6000
+ i2c_addr: "0x68"
+ - type: compass
+ model: IST8310
+ i2c_addr: "0x1E"
+ - type: flow
+ model: MTF-01
+ interface: serial
+
+radio:
+ receiver: Nexus1 ELRS
+ protocol: CRSF
+ band: "2.4GHz"
+
+companion:
+ type: linux
+ host: raspberry-pi-5
+ ssh_host: 192.168.144.108
+ ssh_user: pi
+ gimbal: SkyDroid C10 Pro
+ gimbal_rtsp: rtsp://192.168.144.108:554/stream=0

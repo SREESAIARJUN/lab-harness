@@ -1,0 +1,5 @@
+- Verify voice pipeline latency is under 100ms
+- Verify failsafe sequence triggers on signal loss
+- Verify arming check passes with motor inhibit pin active
+- Verify voice "land" command produces correct failsafe within 180ms
+- Verify 5V rail current stays under limit during voice command

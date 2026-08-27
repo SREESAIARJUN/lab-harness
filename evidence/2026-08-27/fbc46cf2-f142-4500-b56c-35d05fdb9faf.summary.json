@@ -1,0 +1,28 @@
+{
+  "run_id": "fbc46cf2-f142-4500-b56c-35d05fdb9faf",
+  "timestamp": "2026-08-27T17:58:01.610499+00:00",
+  "target": "auto",
+  "skill": "",
+  "goal": "Verify baro (BMP280) pressure reading is stable",
+  "command": "lab Verify baro (BMP280) pressure reading is stable",
+  "tool_results": [
+    {
+      "type": "route",
+      "route": "generic",
+      "backend": "generic",
+      "status": "safety_yaml_loaded"
+    },
+    {
+      "type": "status",
+      "message": "routed to generic backend"
+    }
+  ],
+  "passed": true,
+  "failure_reason": "",
+  "fw_sha256": "",
+  "board_hash": "",
+  "firmware_path": "",
+  "meta": {},
+  "evidence_path": "evidence\\2026-08-27\\fbc46cf2-f142-4500-b56c-35d05fdb9faf.jsonl",
+  "reproduce_path": "evidence\\2026-08-27\\fbc46cf2-f142-4500-b56c-35d05fdb9faf.reproduce.sh"
+}

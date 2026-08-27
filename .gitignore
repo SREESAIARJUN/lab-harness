@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Lab harness
+evidence/_bench_io.tmp
+_container_bench.py
+_container_bench.b64
+_fix_bench.py
+_fix_indent.py
+_gen_lab.py
+_gen_compose.py
+
+# Vendor (large cloned repos)
+vendor/BugBuster/
+vendor/Firment/
+vendor/ai-embedded-lab/

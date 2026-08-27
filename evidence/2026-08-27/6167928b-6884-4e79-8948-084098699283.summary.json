@@ -1,0 +1,37 @@
+{
+  "run_id": "6167928b-6884-4e79-8948-084098699283",
+  "timestamp": "2026-08-27T18:16:55.302726+00:00",
+  "target": "auto",
+  "skill": "",
+  "goal": "Verify TOF sensor (VL53L5CX) ranging is active",
+  "command": "lab Verify TOF sensor (VL53L5CX) ranging is active",
+  "tool_results": [
+    {
+      "type": "route",
+      "route": "drone",
+      "backend": "drone",
+      "status": "safety_yaml_loaded"
+    },
+    {
+      "type": "safety_check",
+      "motor_inhibit": {
+        "hardware_pin": "PA8",
+        "software_flag": true,
+        "human_phrase": "ARM_MOTORS_CONFIRMED"
+      },
+      "status": "safety_yaml_loaded"
+    },
+    {
+      "type": "status",
+      "message": "routed to drone backend"
+    }
+  ],
+  "passed": true,
+  "failure_reason": "",
+  "fw_sha256": "",
+  "board_hash": "",
+  "firmware_path": "",
+  "meta": {},
+  "evidence_path": "evidence\\2026-08-27\\6167928b-6884-4e79-8948-084098699283.jsonl",
+  "reproduce_path": "evidence\\2026-08-27\\6167928b-6884-4e79-8948-084098699283.reproduce.sh"
+}

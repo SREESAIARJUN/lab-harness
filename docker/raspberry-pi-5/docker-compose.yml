@@ -1,0 +1,33 @@
+services:
+ pi5:
+  build:
+   context: ../..
+   dockerfile: docker/raspberry-pi-5/Dockerfile
+  container_name: lab-pi5
+  hostname: pi5
+  privileged: true
+  devices:
+   - /dev/i2c-0
+   - /dev/i2c-1
+   - /dev/spidev0.0
+   - /dev/spidev0.1
+   - /dev/mem
+  volumes:
+   - pi5-evidence:/opt/lab-harness/evidence
+   - pi5-logs:/var/log
+  ports:
+   - "2222:22"
+  environment:
+   LAB_EVIDENCE_DIR: /opt/lab-harness/evidence
+   LAB_TARGET: pi5
+   LAB_SAFETY_MODE: lab
+  restart: unless-stopped
+  healthcheck:
+   test: ["CMD", "python3", "-c", "import os; print('ok')"]
+   interval: 30s
+   timeout: 10s
+   retries: 3
+
+volumes:
+ pi5-evidence:
+ pi5-logs:

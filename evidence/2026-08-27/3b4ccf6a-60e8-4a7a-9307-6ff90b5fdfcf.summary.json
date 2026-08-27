@@ -1,0 +1,28 @@
+{
+  "run_id": "3b4ccf6a-60e8-4a7a-9307-6ff90b5fdfcf",
+  "timestamp": "2026-08-27T18:16:55.298726+00:00",
+  "target": "auto",
+  "skill": "",
+  "goal": "Verify compass (IST8310) calibration is valid",
+  "command": "lab Verify compass (IST8310) calibration is valid",
+  "tool_results": [
+    {
+      "type": "route",
+      "route": "generic",
+      "backend": "generic",
+      "status": "safety_yaml_loaded"
+    },
+    {
+      "type": "status",
+      "message": "routed to generic backend"
+    }
+  ],
+  "passed": true,
+  "failure_reason": "",
+  "fw_sha256": "",
+  "board_hash": "",
+  "firmware_path": "",
+  "meta": {},
+  "evidence_path": "evidence\\2026-08-27\\3b4ccf6a-60e8-4a7a-9307-6ff90b5fdfcf.jsonl",
+  "reproduce_path": "evidence\\2026-08-27\\3b4ccf6a-60e8-4a7a-9307-6ff90b5fdfcf.reproduce.sh"
+}

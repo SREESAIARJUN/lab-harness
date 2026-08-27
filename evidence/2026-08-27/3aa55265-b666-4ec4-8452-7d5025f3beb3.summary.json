@@ -1,0 +1,28 @@
+{
+  "run_id": "3aa55265-b666-4ec4-8452-7d5025f3beb3",
+  "timestamp": "2026-08-27T17:57:46.360588+00:00",
+  "target": "auto",
+  "skill": "",
+  "goal": "Verify 5V rail current stays under limit during voice command",
+  "command": "lab Verify 5V rail current stays under limit during voice command",
+  "tool_results": [
+    {
+      "type": "route",
+      "route": "linux",
+      "backend": "linux",
+      "status": "safety_yaml_loaded"
+    },
+    {
+      "type": "status",
+      "message": "routed to linux backend"
+    }
+  ],
+  "passed": true,
+  "failure_reason": "",
+  "fw_sha256": "",
+  "board_hash": "",
+  "firmware_path": "",
+  "meta": {},
+  "evidence_path": "evidence\\2026-08-27\\3aa55265-b666-4ec4-8452-7d5025f3beb3.jsonl",
+  "reproduce_path": "evidence\\2026-08-27\\3aa55265-b666-4ec4-8452-7d5025f3beb3.reproduce.sh"
+}

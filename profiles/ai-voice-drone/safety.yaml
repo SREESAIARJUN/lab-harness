@@ -1,0 +1,24 @@
+motor_inhibit:
+ hardware_pin: PA8
+ software_flag: true
+ human_phrase: ARM_MOTORS_CONFIRMED
+
+rail_sequence:
+ - {name: 3v3, max_v: 3.45, min_v: 3.2, max_ma: 1500, check_current_s: 5}
+ - {name: 5v, max_v: 5.25, min_v: 4.75, max_ma: 5000, check_current_s: 5}
+ - {name: vbat, max_v: 13.05, min_v: 9.0, max_ma: 20000, check_current_s: 10}
+
+max_current_ma:
+ 3v3: 1500
+ 5v: 5000
+ vbat: 20000
+ lab_max_total_ma: 500
+
+forbidden_pins:
+ - PB10
+ - PB11
+ - PA8
+
+lab_mode: true
+flight_mode_requires: human_phrase
+calibration_requires_human_gate: true

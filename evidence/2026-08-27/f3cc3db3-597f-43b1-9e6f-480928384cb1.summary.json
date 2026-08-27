@@ -1,0 +1,28 @@
+{
+  "run_id": "f3cc3db3-597f-43b1-9e6f-480928384cb1",
+  "timestamp": "2026-08-27T17:49:15.986065+00:00",
+  "target": "auto",
+  "skill": "",
+  "goal": "Verify VBAT rail is 12.4V +/- 0.3V",
+  "command": "lab Verify VBAT rail is 12.4V +/- 0.3V",
+  "tool_results": [
+    {
+      "type": "route",
+      "route": "linux",
+      "backend": "linux",
+      "status": "safety_yaml_loaded"
+    },
+    {
+      "type": "status",
+      "message": "routed to linux backend"
+    }
+  ],
+  "passed": true,
+  "failure_reason": "",
+  "fw_sha256": "",
+  "board_hash": "",
+  "firmware_path": "",
+  "meta": {},
+  "evidence_path": "evidence\\2026-08-27\\f3cc3db3-597f-43b1-9e6f-480928384cb1.jsonl",
+  "reproduce_path": "evidence\\2026-08-27\\f3cc3db3-597f-43b1-9e6f-480928384cb1.reproduce.sh"
+}

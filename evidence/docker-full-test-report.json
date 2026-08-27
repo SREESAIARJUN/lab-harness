@@ -1,0 +1,57 @@
+{
+  "version": {
+    "rc": 0,
+    "out": "lab-harness 0.1.0"
+  },
+  "safety": {
+    "rc": 0,
+    "out": "SAFETY: PASS\n Motor inhibit pin: PA8\n Lab mode: True\n Rail checks: 3"
+  },
+  "suites": {
+    "rc": 0,
+    "out": "power_on\nsensor_check\nvoice_command"
+  },
+  "skills": {
+    "rc": 0,
+    "out": "arm_permit\ncalibration_prepare\ncapture_trace\nesc_protocol\nfailsafe_sequence\nflash-stm32\nflash_stm32\nimu_hil\nlink_check\nm"
+  },
+  "goal-dry": {
+    "rc": 0,
+    "out": "run_id: 22e56109-096c-4d3f-8724-7cfc7db4f292\npassed: True\nevidence: evidence\\2026-08-27\\22e56109-096c-4d3f-8724-7cfc7db4"
+  },
+  "suite-power": {
+    "rc": 0,
+    "out": "Running suite: power_on (5 goals)\n -> Verify 3V3 rail is 3.3V +/- 0.05V\n PASSED (run_id: fe50639a...)\n -> Verify 5V rail"
+  },
+  "suite-sensor": {
+    "rc": 0,
+    "out": "Running suite: sensor_check (5 goals)\n -> Verify IMU (MPU6000 or ICM42688) is detected and responding\n PASSED (run_id: c"
+  },
+  "suite-voice": {
+    "rc": 0,
+    "out": "Running suite: voice_command (5 goals)\n -> Verify voice pipeline latency is under 100ms\n PASSED (run_id: efb8da89...)\n -"
+  },
+  "no-args": {
+    "rc": 3
+  },
+  "pytest": {
+    "rc": 0,
+    "out": "......                                                                   [100%]\n6 passed in 0.20s"
+  },
+  "docker-ps": {
+    "rc": 0,
+    "out": "NAME      IMAGE                COMMAND                  SERVICE   CREATED         STATUS                   PORTS\nlab-pi5   raspberry-pi-5-pi5   \"/usr/sbin/sshd -D -e\"   pi5       2 minutes ago   Up 2 minutes (healthy)   0.0.0.0:2222->22/tcp, [::]:2222->22/tcp"
+  },
+  "backends": {
+    "mcu_probes": 2,
+    "linux_health": "ok",
+    "linux_mode": "docker",
+    "eda_drc": true,
+    "bugbuster_tools": 11,
+    "serialrtt_lines": 5,
+    "cactus_rx": "OK",
+    "lfm_frames": 77,
+    "esc_rpm": 18750,
+    "gps_lat": 12.9716
+  }
+}
